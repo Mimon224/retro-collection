@@ -201,8 +201,8 @@ function vStats(){
   const hrs=A.reduce((s,g)=>s+(parseFloat(get(g,"h"))||0),0);
   const notes=A.map(g=>get(g,"r")).filter(x=>x!=null&&x!=="");
   const avg=notes.length?(notes.reduce((a,b)=>a+ +b,0)/notes.length).toFixed(1):"–";
-  const objs=A.reduce((s,g)=>{const o=objs(g);return[s[0]+o.filter(x=>x.d).length,s[1]+o.length]},[0,0]);
-  let h=`<div class="kpis"><div class="kpi"><b>${done}</b><span>terminés sur ${A.length} (${Math.round(100*done/A.length)} %)</span></div><div class="kpi"><b>${cur}</b><span>en cours</span></div><div class="kpi"><b>${Math.round(hrs)} h</b><span>de jeu notées</span></div><div class="kpi"><b>${avg}</b><span>note moyenne · ${objs[0]}/${objs[1]} objectifs</span></div></div>`;
+  const ob=A.reduce((s,g)=>{const o=objs(g);return[s[0]+o.filter(x=>x.d).length,s[1]+o.length]},[0,0]);
+  let h=`<div class="kpis"><div class="kpi"><b>${done}</b><span>terminés sur ${A.length} (${Math.round(100*done/A.length)} %)</span></div><div class="kpi"><b>${cur}</b><span>en cours</span></div><div class="kpi"><b>${Math.round(hrs)} h</b><span>de jeu notées</span></div><div class="kpi"><b>${avg}</b><span>note moyenne · ${ob[0]}/${ob[1]} objectifs · <span style="color:#ffd23f">★ ${A.filter(isGolden).length} Golden</span></span></div></div>`;
   h+=`<div class="card"><h4>Progression par console</h4>`+META.order.map(c=>{const L=A.filter(g=>g.c===c);if(!L.length)return"";const d=L.filter(g=>get(g,"st")==="Terminé").length;
     return `<div class="crow"><span class="n">${short(c)}</span><div class="bar"><i style="width:${100*d/L.length}%"></i></div><span class="v">${d}/${L.length}</span></div>`}).join("")+`</div>`;
   const ink=["Incontournable","Classique","Nostalgie perso"].map(k=>{const L=A.filter(g=>g.k===k),d=L.filter(g=>get(g,"st")==="Terminé").length;return `<div class="crow"><span class="n" style="width:110px">${k}</span><div class="bar"><i style="width:${L.length?100*d/L.length:0}%"></i></div><span class="v">${d}/${L.length}</span></div>`}).join("");
